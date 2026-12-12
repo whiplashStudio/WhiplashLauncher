@@ -28,7 +28,7 @@ app.whenReady().then(() => {
   ipcMain.handle("state:get", () => readStore());
   ipcMain.handle("game:add", async () => {
     const result = await dialog.showOpenDialog(win, { title: "Choose a game or application", properties: ["openFile"],
-      filters: [{ name: "Applications", extensions: process.platform === "win32" ? ["exe", "com", "bat", "cmd"] : ["app", "sh", "AppImage", "desktop", ""] }, { name: "All files", extensions: ["*"] }] });
+      filters: [{ name: "Applications", extensions: process.platform === "win32" ? ["exe", "com"] : process.platform === "darwin" ? ["app"] : ["AppImage", "sh", ""] }, { name: "All files", extensions: ["*"] }] });
     if (result.canceled || !result.filePaths[0]) return { canceled: true };
     const file = result.filePaths[0];
     const stat = fs.statSync(file);
