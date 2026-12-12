@@ -12,7 +12,7 @@ function render(){
  $(".heading p").textContent=isSettings?"About your launcher and local data.":"All your games, ready when you are.";
  $(".actions").hidden=isSettings;
  if(isSettings){
-   $("#content").innerHTML='<div class="settings-panel"><h2>Whiplash Launcher <span>v1.0.0</span></h2><p>A desktop game library from Whiplash Studios.</p><div class="setting"><b>Library entries</b><span>'+state.games.length+' games added on this device</span></div><div class="setting"><b>Storage</b><span>Your library is saved locally on this computer. Nothing is uploaded.</span></div><div class="setting"><b>Removing a game</b><span>Only its launcher entry is removed. Original game files stay untouched.</span></div><div class="setting"><b>Project</b><a href="https://github.com/whiplashStudio/WhiplashLauncher" target="_blank" rel="noreferrer">WhiplashLauncher on GitHub ↗</a></div></div>';
+   $("#content").innerHTML='<div class="settings-panel"><h2>Whiplash Launcher <span>v1.0.0</span></h2><p>A desktop game library from Whiplash Studios.</p><div class="setting"><b>Library entries</b><span>'+state.games.length+' games added on this device</span></div><div class="setting"><b>Storage</b><span>Your library is saved locally on this computer. Nothing is uploaded.</span></div><div class="setting"><b>Removing a game</b><span>Only its launcher entry is removed. Original game files stay untouched.</span></div><div class="setting"><b>Project</b><span>github.com/whiplashStudio/WhiplashLauncher</span></div></div>';
    return;
  }
  const games=state.games.filter(g=>g.name.toLowerCase().includes(state.search.toLowerCase()));
