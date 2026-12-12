@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "description": "Desktop game library and launcher by Whiplash Studios",
   "main": "src/main.js",
-  "author": "Whiplash Studios",
+  "author": {
+    "name": "Whiplash Studios"
+  },
   "license": "MIT",
   "scripts": {
     "start": "electron .",
     "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js",
-    "dist": "npm run check && electron-builder"
+    "dist": "npm run check && electron-builder --publish never"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -60,7 +62,9 @@
         "AppImage",
         "deb"
       ],
-      "category": "Game"
+      "category": "Game",
+      "maintainer": "Whiplash Studios",
+      "vendor": "Whiplash Studios"
     }
   }
 }
