@@ -45,7 +45,9 @@ app.whenReady().then(() => {
     try {
       await fs.promises.access(game.path, fs.constants.F_OK);
       const isDir = fs.statSync(game.path).isDirectory();
-      const child = spawn(game.path, [], { cwd: isDir ? game.path : path.dirname(game.path), detached: true, stdio: "ignore", shell: false });
+      const launchPath = process.platform === "darwin" && isDir ? "open" : game.path;
+      const launchArgs = process.platform === "darwin" && isDir ? ["-a", game.path] : [];
+      const child = spawn(launchPath, launchArgs, { cwd: isDir ? path.dirname(game.path) : path.dirname(game.path), detached: true, stdio: "ignore", shell: false });
       child.unref(); game.lastPlayed = new Date().toISOString(); saveStore(data); return { ok: true };
     } catch (e) { return { ok: false, error: e.code === "ENOENT" ? "This file no longer exists. Remove it and add it again." : e.message }; }
   });
