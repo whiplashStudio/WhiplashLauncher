@@ -1,12 +1,13 @@
 # Whiplash Launcher
 
-A desktop game library from Whiplash Studios. Add applications from your computer, keep them in one local library, and launch them with one click.
+A desktop launcher from Whiplash Studios. It is part of the wider Whiplash software ecosystem. **Whiplash** is the public website; **WhiplashNet** is the shared online platform intended to connect player identities, profiles, game libraries, trophies and other game data across Whiplash games and apps.
 
 ## Features
 - Add games and applications using the native file picker.
 - Launch selected entries and remember last-played dates.
 - Search your library and remove entries without deleting original files.
-- Local-only library storage; no account or telemetry.
+- Current release stores the launcher's library locally; it does not yet sign in to or sync with WhiplashNet.
+- No telemetry.
 - Electron renderer isolation and a restricted preload API.
 
 ## Install
